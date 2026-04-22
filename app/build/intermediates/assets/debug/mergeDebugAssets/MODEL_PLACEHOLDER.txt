@@ -1,0 +1,7 @@
+Place your TensorFlow Lite model file here and name it:
+
+model.tflite
+
+Expected model output format:
+- YOLOv8-style tensor [1, 84, 8400] or [1, 8400, 84]
+- Coordinates are assumed normalized [0..1] in xywh format

@@ -1,0 +1,16 @@
+Place your TensorFlow Lite model file here and name it:
+
+  model.tflite
+
+(Without this file the app cannot run detection — only labels load.)
+
+Expected YOLOv8-style output:
+- Shape [1, 84, 8400] or [1, 8400, 84] (84 = 4 box + 80 classes for COCO).
+- Box layout: center-x, center-y, width, height on the LETTERBOXED input (e.g. 640×640).
+- Ultralytics exports usually use PIXEL coordinates (0..640), not 0..1; the app auto-detects both.
+
+Detecting a pen:
+- The default COCO model does NOT include a "pen" class (see assets/labels.txt — 80 COCO names only).
+- To detect pens, train the 4-class dataset (chair, bottle, pen, smartphone): see custom_dataset/TRAINING.txt,
+  run train_custom_yolo.py, then copy the exported TFLite here and replace labels.txt with the four lines
+  from custom_dataset/labels_android.txt (same class order as your training data).
